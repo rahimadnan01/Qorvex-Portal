@@ -207,6 +207,65 @@ dialog {
 .item svg:last-child {
   margin-left: auto;
 }
+.course-entry {
+  gap: 13px;
+  padding: 12px 10px;
+  margin: 0 -10px;
+  border-top: 0;
+  border-radius: 14px;
+  transition:
+    background 0.16s ease,
+    color 0.16s ease;
+}
+.course-entry:hover {
+  background: #f8f7ff;
+  color: #22223b;
+  text-decoration: none;
+}
+.course-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  border: 1px solid #c7e9e0;
+  border-radius: 13px;
+  background: linear-gradient(140deg, #e8faf5, #d8f3ec);
+  color: #17816c;
+  box-shadow: inset 0 1px 0 #ffffffb3;
+  transition:
+    border-color 0.16s ease,
+    background 0.16s ease,
+    transform 0.16s ease;
+}
+.course-entry:hover .course-icon {
+  transform: translateY(-1px);
+  border-color: #a9dccf;
+  background: linear-gradient(140deg, #dff7ef, #cceee4);
+}
+.course-entry-copy {
+  flex: 1;
+  min-width: 0;
+}
+.course-title {
+  display: block;
+  overflow: hidden;
+  color: #22223b;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.course-entry-arrow {
+  flex: 0 0 auto;
+  color: #9695ab;
+  transition:
+    color 0.16s ease,
+    transform 0.16s ease;
+}
+.course-entry:hover .course-entry-arrow {
+  transform: translateX(2px);
+  color: #6345e5;
+}
 .empty,
 .drop {
   display: grid;

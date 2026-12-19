@@ -74,18 +74,18 @@ export default function Home({ admin, base, user }) {
                   )}
                   {d.courses.map((c, i) => (
                     <Link
-                      className="item"
+                      className="item course-entry"
                       to={base + "/courses/" + c._id}
                       key={c._id}
                     >
-                      <span className="badge">
-                        <BookOpen size={19} />
+                      <span className="course-icon" aria-hidden="true">
+                        <BookOpen size={19} strokeWidth={1.9} />
                       </span>
-                      <div>
-                        {c.title}
+                      <div className="course-entry-copy">
+                        <span className="course-title">{c.title}</span>
                         {admin && <p>{c.total} {c.total === 1 ? "student" : "students"}</p>}
                       </div>
-                      <ChevronRight size={17} />
+                      <ChevronRight className="course-entry-arrow" size={17} />
                     </Link>
                   ))}
                 </section>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 460">
+<defs>
+<linearGradient id="v" x2="1" y2=".35"><stop stop-color="#392493"/><stop offset=".53" stop-color="#7963ff"/><stop offset="1" stop-color="#4830c6"/></linearGradient>
+<linearGradient id="t" x2=".9" y2=".6"><stop stop-color="#c2b4ff"/><stop offset="1" stop-color="#795bff"/></linearGradient>
+<linearGradient id="p"><stop stop-color="#b5abf0"/><stop offset=".2" stop-color="#fffcff"/><stop offset=".8" stop-color="#e7ddff"/><stop offset="1" stop-color="#cabaee"/></linearGradient>
+<linearGradient id="o" x2="1" y2=".4"><stop stop-color="#ff7a39"/><stop offset="1" stop-color="#ffc953"/></linearGradient>
+<radialGradient id="b" cx=".28" cy=".22" r=".78"><stop stop-color="#fff"/><stop offset=".4" stop-color="#cabfff"/><stop offset="1" stop-color="#704be2"/></radialGradient>
+<filter id="shadow" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="13"/></filter>
+<path id="star" d="M0 -26 Q3 -3 22 0 Q3 3 0 26 Q-3 3 -22 0 Q-3 -3 0 -26"/>
+<g id="book"><path fill="currentColor" d="M-156 -22L20 -85 163 -29Q172 -25 164 -20V22Q172 27 162 31L-12 96Q-26 102 -40 95L-157 45Q-185 30 -174 -5Q-170 -17 -156 -22"/>
+<path fill="url(#p)" d="M-24 44L163 -24Q151 -3 163 22L-23 90Q-42 68 -24 44"/>
+<path fill="#fff" opacity=".56" d="M-24 63L154 -2V1L-24 66M-22 77L155 11V12L-22 79"/>
+<path fill="#fff" opacity=".25" d="M-155 -22L20 -85 163 -29Q173 -24 160 -20L-19 46Q-30 50 -41 45L-162 -7Q-174 -14 -155 -22"/>
+<path fill="#180c5a" opacity=".22" d="M-161 -13Q-181 18 -154 41L-38 91Q-54 61 -32 47"/>
+<path d="M-132 4Q-147 30 -125 55M-73 28Q-89 54 -67 80" stroke="#fff" stroke-opacity=".55" stroke-width="6" fill="none"/></g>
+</defs>
+<ellipse cx="302" cy="408" rx="150" ry="18" filter="url(#shadow)" fill="#312188" opacity=".26"/>
+<g stroke="#fff" stroke-width="2" fill="none"><ellipse cx="294" cy="245" rx="274" ry="94" transform="rotate(-22 294 245)"/><circle cx="300" cy="228" r="190" stroke-dasharray="4 9" opacity=".64"/></g>
+<use href="#book" color="#6141e8" transform="translate(295 290) rotate(-5)"/>
+<use href="#book" color="#ff914b" transform="translate(310 228) rotate(5) scale(.93)"/>
+<path d="M351 237l35 -11v74l-17 -8 -18 21z" fill="#5539cc"/>
+<ellipse cx="299" cy="202" rx="104" ry="23" filter="url(#shadow)" fill="#582773" opacity=".5"/>
+<g transform="rotate(-9 295 120)"><path fill="url(#v)" d="M201 118V189Q295 244 394 192V120Z"/>
+<path fill="#392493" d="M124 116V127L291 198Q298 202 305 198L477 129V116Z"/>
+<path fill="url(#t)" stroke="#d8ceff" stroke-width="2" d="M124 116L290 51Q300 46 310 51L477 116L305 186Q298 190 291 186Z"/>
+<path d="M300 116L431 144V220" fill="none" stroke="#ffc457" stroke-width="8" stroke-linejoin="round"/>
+<ellipse cx="300" cy="114" rx="15" ry="8" fill="url(#v)"/><path d="M418 252Q418 228 431 209Q445 228 445 252Q432 262 418 252" fill="url(#o)"/><circle cx="431" cy="211" r="10" fill="#ffbc42"/></g>
+<use href="#star" fill="#fff" x="102" y="154"/><use href="#star" fill="#7151e4" x="467" y="49"/><use href="#star" fill="#fff" x="495" y="338"/>
+<circle fill="url(#b)" cx="88" cy="311" r="23"/><circle fill="url(#o)" cx="515" cy="194" r="14"/><circle fill="url(#o)" cx="178" cy="69" r="9"/>
+</svg>

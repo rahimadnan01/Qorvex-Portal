@@ -41,6 +41,9 @@ test("course code is private and enrollment gates access", async () => {
   await api("get", url, a).expect(403);
   await api("patch", url, admin).send({ status: "active" }).expect(200);
   await api("delete", url, admin).expect(200);
+  await api("get", url, a).expect(403);
+  await api("patch", url, admin).send({ status: "active" }).expect(200);
+  await api("delete", url + "/permanent", admin).expect(200);
   await api("get", url, admin).expect(404);
 });
 
@@ -104,21 +107,23 @@ test("permanent course deletion removes child records and uploaded files", async
     Attempt.create({ quiz: quiz._id, student: student.user._id, attemptNo: 1 }),
   ]);
 
-  await api("delete", "/courses/" + courseId, student.accessToken).expect(
-    403,
-  );
+  await api(
+    "delete",
+    "/courses/" + courseId + "/permanent",
+    student.accessToken,
+  ).expect(403);
   const cleanup = jest
     .spyOn(file, "remove")
     .mockRejectedValueOnce(Error("temporary storage failure"))
     .mockResolvedValue();
   try {
     const url = "/courses/" + courseId;
-    await api("delete", url, admin).expect(500);
+    await api("delete", url + "/permanent", admin).expect(500);
     expect((await Course.findById(courseId).lean()).status).toBe("deleting");
     await api("get", url, admin).expect(409);
     expect(await Submission.countDocuments({ course: courseId })).toBe(1);
 
-    await api("delete", url, admin).expect(200, {
+    await api("delete", url + "/permanent", admin).expect(200, {
       success: true,
       data: { deleted: true },
     });

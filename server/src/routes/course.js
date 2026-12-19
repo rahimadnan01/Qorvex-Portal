@@ -23,7 +23,8 @@ module.exports = (r) => {
       }),
     c.edit,
   );
-  r("delete", "/courses/:id", "admin", null, c.remove);
+  r("delete", "/courses/:id", "admin", null, c.archive);
+  r("delete", "/courses/:id/permanent", "admin", null, c.remove);
   r(
     "post",
     "/courses/:id/enroll",

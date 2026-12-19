@@ -92,7 +92,7 @@ export function Courses({ base, admin }) {
                     {admin && (
                       <Action
                         className="danger"
-                        url={"/courses/" + c._id}
+                        url={"/courses/" + c._id + "/permanent"}
                         method="delete"
                         ask={`Permanently delete “${c.title}” and all related enrollments, course materials, quizzes, attempts, submissions, and uploaded files? This cannot be undone.`}
                       >
@@ -371,7 +371,7 @@ export function Course({ base, admin }) {
                     )}
                     <Action
                       className="danger"
-                      url={path}
+                      url={path + "/permanent"}
                       method="delete"
                       ask={`Permanently delete “${c.title}” and all related enrollments, course materials, quizzes, attempts, submissions, and uploaded files? This cannot be undone.`}
                       onDone={() => navigate(base + "/courses")}

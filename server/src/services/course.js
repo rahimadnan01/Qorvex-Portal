@@ -34,6 +34,17 @@ exports.edit = async (req) => {
   check(updated, 409, "Course deletion is in progress");
   return updated;
 };
+exports.archive = async (req) => {
+  const course = await get(Course, req.params.id);
+  check(course.status !== "deleting", 409, "Course deletion is in progress");
+  const updated = await Course.findOneAndUpdate(
+    { _id: course._id, status: { $ne: "deleting" } },
+    { status: "archived" },
+    { new: true },
+  );
+  check(updated, 409, "Course deletion is in progress");
+  return updated;
+};
 exports.remove = async (req) => {
   const course = await get(Course, req.params.id),
     courseId = course._id;

@@ -259,11 +259,23 @@ export function Edit({ label, primary, ...props }) {
     </Modal>
   );
 }
-export function Action({ url, method = "patch", body, ask, children }) {
+export function Action({
+  url,
+  method = "patch",
+  body,
+  ask,
+  className,
+  onDone,
+  children,
+}) {
   return (
     <button
-      onClick={() => {
-        if (!ask || confirm(ask)) act(() => send(method, url, body));
+      className={className}
+      onClick={async () => {
+        if (!ask || confirm(ask)) {
+          const result = await act(() => send(method, url, body));
+          if (result) onDone?.(result);
+        }
       }}
     >
       {children}

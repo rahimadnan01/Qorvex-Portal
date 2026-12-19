@@ -1,6 +1,17 @@
-const { Course, Enrollment, User } = require("../models"),
+const {
+    Course,
+    Enrollment,
+    User,
+    Resource,
+    Assignment,
+    Submission,
+    Quiz,
+    Question,
+    Attempt,
+  } = require("../models"),
   { check, get, list, search } = require("../utils/api"),
-  { randomBytes } = require("crypto");
+  { randomBytes } = require("crypto"),
+  file = require("./file");
 const code = () => randomBytes(5).toString("hex").toUpperCase();
 exports.create = (req) =>
   Course.create({
@@ -13,11 +24,55 @@ exports.create = (req) =>
 exports.edit = async (req) => {
   const { regenerate, ...data } = req.body;
   if (regenerate) data.enrollmentCode = code();
-  return Course.findByIdAndUpdate(
-    req.params.id,
-    req.method === "DELETE" ? { status: "archived" } : data,
+  const course = await get(Course, req.params.id);
+  check(course.status !== "deleting", 409, "Course deletion is in progress");
+  const updated = await Course.findOneAndUpdate(
+    { _id: course._id, status: { $ne: "deleting" } },
+    data,
     { new: true },
-  ).orFail(() => Object.assign(Error("Course not found"), { status: 404 }));
+  );
+  check(updated, 409, "Course deletion is in progress");
+  return updated;
+};
+exports.remove = async (req) => {
+  const course = await get(Course, req.params.id),
+    courseId = course._id;
+
+  // Lock the course so new enrollments and course content cannot be created
+  // while its dependent records and uploaded assets are being removed.
+  if (course.status !== "deleting")
+    await Course.updateOne({ _id: courseId }, { status: "deleting" });
+
+  const [resources, assignments, submissions, quizzes] = await Promise.all([
+    Resource.find({ course: courseId }).select("files").lean(),
+    Assignment.find({ course: courseId }).select("attachments").lean(),
+    Submission.find({ course: courseId }).select("files history.files").lean(),
+    Quiz.find({ course: courseId }).select("_id").lean(),
+  ]);
+  const assets = [
+    ...resources.flatMap((item) => item.files || []),
+    ...assignments.flatMap((item) => item.attachments || []),
+    ...submissions.flatMap((item) => [
+      ...(item.files || []),
+      ...(item.history || []).flatMap((version) => version.files || []),
+    ]),
+  ].filter((item) => item.publicId);
+  await file.remove(assets);
+
+  const quizIds = quizzes.map((quiz) => quiz._id);
+  // Keep quizzes until attempts and questions are gone so a retry can find
+  // their IDs if any database deletion below fails partway through.
+  await Attempt.deleteMany({ quiz: { $in: quizIds } });
+  await Question.deleteMany({ quiz: { $in: quizIds } });
+  await Submission.deleteMany({ course: courseId });
+  await Resource.deleteMany({ course: courseId });
+  await Assignment.deleteMany({ course: courseId });
+  await Enrollment.deleteMany({ course: courseId });
+  await Quiz.deleteMany({ course: courseId });
+
+  const result = await Course.deleteOne({ _id: courseId });
+  check(result.deletedCount, 404, "Course not found");
+  return { deleted: true };
 };
 exports.ids = async (student) => {
   const ids = await Enrollment.distinct("course", {
@@ -37,6 +92,7 @@ exports.access = async (req, id) => {
         status: "active",
       }),
   ]);
+  check(course.status !== "deleting", 409, "Course deletion is in progress");
   if (!req.admin) {
     check(course.status === "active" && active);
     delete course.enrollmentCode;
@@ -105,6 +161,8 @@ exports.students = async (req) => {
   ).populate("student", "name email");
 };
 exports.status = async (req) => {
-  await get(Enrollment, req.params.id);
+  const enrollment = await get(Enrollment, req.params.id),
+    course = await get(Course, enrollment.course);
+  check(course.status !== "deleting", 409, "Course deletion is in progress");
   return Enrollment.findByIdAndUpdate(req.params.id, req.body, { new: true });
 };

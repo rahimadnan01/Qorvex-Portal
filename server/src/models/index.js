@@ -47,7 +47,7 @@ define("Course", {
   coverImage: { url: String, publicId: String },
   enrollmentMode: choice(["code", "open", "approval"]),
   enrollmentCode: String,
-  status: choice(["active", "archived"]),
+  status: choice(["active", "archived", "deleting"]),
   createdBy: ref("User"),
 });
 define(

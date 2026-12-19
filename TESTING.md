@@ -7,7 +7,7 @@ Use separate instructor and student browser profiles. Create two students, Sara 
 | Sign-in | Register Sara, refresh, then sign out. Try to open /admin. | The session survives refresh, signs out cleanly and never shows instructor controls. |
 | Validation | Try a short password, duplicate email and wrong password. | Clear validation or login error. No second account. |
 | Sessions | Sign in on two devices. Use Sign out everywhere in Profile. | Both sessions require login on the next protected request. Replay revocation is covered by the automated API test. |
-| Courses | Create a code course and regenerate its code. Try both codes from Courses → Discover. | Only the current code works. Ali cannot view the course by copying its link. |
+| Courses | Create a code course and regenerate its code. Try both codes from Courses → Discover. Delete a separate test course that has a resource, quiz, assignment and submission. | Only the current code works. Ali cannot view the course by copying its link. Deletion removes the course, enrollments, content, attempts, submissions and uploaded files. |
 | Approval | Request an approval course, approve from Students, then remove the student. | Content is visible only during active enrollment. Open courses join directly. |
 | Resources | Add Class 5, React Hooks, a link, PDF and source ZIP. Search by topic. | The enrolled student can open the link and download both files. A new signed link is needed after expiry. Requires Cloudinary. |
 | Assignments | Save a draft, schedule release, publish, try an invalid extension, then upload a 6 MB ZIP and PDF. | Only published work appears at release. Disallowed files fail. Both valid files show in review. |

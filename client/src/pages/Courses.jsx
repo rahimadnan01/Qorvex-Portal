@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link, useParams, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { BookOpen, ArrowUpRight } from "lucide-react";
 import { Data, List, Action, Edit, date, Files } from "../components/ui";
 import { act, csv } from "../api";
@@ -85,9 +85,21 @@ export function Courses({ base, admin }) {
                     />
                   )
                 ) : (
-                  <Link className="actions" to={base + "/courses/" + c._id}>
-                    Open course <ArrowUpRight size={16} />
-                  </Link>
+                  <div className="actions">
+                    <Link className="actions" to={base + "/courses/" + c._id}>
+                      Open course <ArrowUpRight size={16} />
+                    </Link>
+                    {admin && (
+                      <Action
+                        className="danger"
+                        url={"/courses/" + c._id}
+                        method="delete"
+                        ask={`Permanently delete “${c.title}” and all related enrollments, course materials, quizzes, attempts, submissions, and uploaded files? This cannot be undone.`}
+                      >
+                        Delete course
+                      </Action>
+                    )}
+                  </div>
                 )}
               </article>
             ))}
@@ -288,6 +300,7 @@ function Content({ type, path, admin, base }) {
 }
 export function Course({ base, admin }) {
   const { id } = useParams(),
+    navigate = useNavigate(),
     path = "/courses/" + id,
     [params, set] = useSearchParams();
   const tabs = [
@@ -345,7 +358,8 @@ export function Course({ base, admin }) {
                     {c.status === "active" ? (
                       <Action
                         url={path}
-                        method="delete"
+                        method="patch"
+                        body={{ status: "archived" }}
                         ask="Archive and hide this course?"
                       >
                         Archive
@@ -355,6 +369,15 @@ export function Course({ base, admin }) {
                         Restore
                       </Action>
                     )}
+                    <Action
+                      className="danger"
+                      url={path}
+                      method="delete"
+                      ask={`Permanently delete “${c.title}” and all related enrollments, course materials, quizzes, attempts, submissions, and uploaded files? This cannot be undone.`}
+                      onDone={() => navigate(base + "/courses")}
+                    >
+                      Delete course
+                    </Action>
                   </div>
                 </>
               )}

@@ -225,6 +225,7 @@ dialog {
 .course-icon {
   display: grid;
   place-items: center;
+  padding-right: 13px;
   width: 42px;
   height: 42px;
   flex: 0 0 42px;
